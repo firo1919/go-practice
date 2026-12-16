@@ -17,4 +17,9 @@ func main() {
 	fmt.Println(twoSum([]int{3}, 6))
 	fmt.Println()
 
+	fmt.Println("isPalindrome")
+	fmt.Println(isPalindrome("!!"))                             // true  (your version panics)
+	fmt.Println(isPalindrome(",."))                             // true  (your version panics)
+	fmt.Println(isPalindrome("A man, a plan, a canal: Panama")) // true  (your version returns false)
+	fmt.Println(isPalindrome("race a car"))                     // false
 }
