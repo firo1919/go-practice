@@ -7,7 +7,6 @@ import (
 
 // fizzbuzz Builds a list of strings from 1 to n, replacing multiples of 3, 5, or both with words.
 func fizzbuzz(n int) ([]string, error) {
-	var arr []string
 	if n <= 0 {
 		return nil, errors.New("n must be positive")
 	}
