@@ -32,6 +32,13 @@ func TestTopKFrequent(t *testing.T) {
 			if !slices.Equal(got, want) {
 				t.Errorf("topKFrequent(%v, %d) = %v, want %v", tc.arr, tc.k, got, want)
 			}
+
+			got2 := slices.Clone(topKFrequentHeap(tc.arr, tc.k))
+			slices.Sort(got2)
+
+			if !slices.Equal(got2, want) {
+				t.Errorf("topKFrequentHeap(%v, %d) = %v, want %v", tc.arr, tc.k, got2, want)
+			}
 		})
 	}
 }
