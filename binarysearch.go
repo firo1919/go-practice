@@ -1,5 +1,6 @@
 package main
 
+// binarySearch finds a target in a sorted array in O(log n).
 func binarySearch(arr []int, target int) int {
 	i, j := 0, len(arr)-1
 
