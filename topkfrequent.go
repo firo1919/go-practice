@@ -11,19 +11,12 @@ func topKFrequent(arr []int, k int) []int {
 	for _, num := range arr {
 		freq[num]++
 	}
-
-	slices.SortFunc(arr, func(a, b int) int {
-		return cmp.Or(
-			cmp.Compare(freq[a], freq[b]),
-			cmp.Compare(a, b),
-		)
-	})
-	result := []int{}
-	j := 0
-	for k > 0 && j < len(arr) {
-		result = append(result, arr[len(arr)-j-1])
-		j += freq[arr[len(arr)-j-1]]
-		k--
+	keys := make([]int, 0, len(freq))
+	for num := range freq {
+		keys = append(keys, num)
 	}
-	return result
+	slices.SortFunc(keys, func(a, b int) int {
+		return cmp.Compare(freq[a], freq[b])
+	})
+	return keys[len(keys)-k:]
 }
